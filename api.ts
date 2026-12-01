@@ -99020,6 +99020,75 @@ export class StoresApi {
     }
     /**
      * 
+     * @param propertyId 
+     * @param storeId 
+     * @param salesChannelType 
+     * @param {*} [options] Override http request options.
+     */
+    public addSupportedSalesChannelType (propertyId: string, storeId: number, salesChannelType: 'Web' | 'App' | 'Kiosk' | 'Pos' | 'None' | 'PhoneAgent', options: any = {}) : Promise<{ response: http.IncomingMessage; body?: any;  }> {
+        const localVarPath = this.basePath + '/api/v1.0/properties/{propertyId}/stores/{storeId}/supportedSalesChannels/{salesChannelType}'
+            .replace('{' + 'propertyId' + '}', encodeURIComponent(String(propertyId)))
+            .replace('{' + 'storeId' + '}', encodeURIComponent(String(storeId)))
+            .replace('{' + 'salesChannelType' + '}', encodeURIComponent(String(salesChannelType)));
+        let localVarQueryParameters: any = {};
+        let localVarHeaderParams: any = (<any>Object).assign({}, this.defaultHeaders);
+        let localVarFormParams: any = {};
+
+        // verify required parameter 'propertyId' is not null or undefined
+        if (propertyId === null || propertyId === undefined) {
+            throw new Error('Required parameter propertyId was null or undefined when calling addSupportedSalesChannelType.');
+        }
+
+        // verify required parameter 'storeId' is not null or undefined
+        if (storeId === null || storeId === undefined) {
+            throw new Error('Required parameter storeId was null or undefined when calling addSupportedSalesChannelType.');
+        }
+
+        // verify required parameter 'salesChannelType' is not null or undefined
+        if (salesChannelType === null || salesChannelType === undefined) {
+            throw new Error('Required parameter salesChannelType was null or undefined when calling addSupportedSalesChannelType.');
+        }
+
+        (<any>Object).assign(localVarHeaderParams, options.headers);
+
+        let localVarUseFormData = false;
+
+        let localVarRequestOptions: localVarRequest.Options = {
+            method: 'POST',
+            qs: localVarQueryParameters,
+            headers: localVarHeaderParams,
+            uri: localVarPath,
+            useQuerystring: this._useQuerystring,
+            json: true,
+        };
+
+        this.authentications.oauth2.applyToRequest(localVarRequestOptions);
+
+        this.authentications.default.applyToRequest(localVarRequestOptions);
+
+        if (Object.keys(localVarFormParams).length) {
+            if (localVarUseFormData) {
+                (<any>localVarRequestOptions).formData = localVarFormParams;
+            } else {
+                localVarRequestOptions.form = localVarFormParams;
+            }
+        }
+        return new Promise<{ response: http.IncomingMessage; body?: any;  }>((resolve, reject) => {
+            localVarRequest(localVarRequestOptions, (error, response, body) => {
+                if (error) {
+                    reject(error);
+                } else {
+                    if (response.statusCode && response.statusCode >= 200 && response.statusCode <= 299) {
+                        resolve({ response: response, body: body });
+                    } else {
+                        reject({ response: response, body: body });
+                    }
+                }
+            });
+        });
+    }
+    /**
+     * 
      * @param storeId 
      * @param {*} [options] Override http request options.
      */
@@ -100826,6 +100895,75 @@ export class StoresApi {
             useQuerystring: this._useQuerystring,
             json: true,
             body: ObjectSerializer.serialize(feeConfigUpdateRequest, "StoreDeliveryZoneFeeConfigUpdateRequest")
+        };
+
+        this.authentications.oauth2.applyToRequest(localVarRequestOptions);
+
+        this.authentications.default.applyToRequest(localVarRequestOptions);
+
+        if (Object.keys(localVarFormParams).length) {
+            if (localVarUseFormData) {
+                (<any>localVarRequestOptions).formData = localVarFormParams;
+            } else {
+                localVarRequestOptions.form = localVarFormParams;
+            }
+        }
+        return new Promise<{ response: http.IncomingMessage; body?: any;  }>((resolve, reject) => {
+            localVarRequest(localVarRequestOptions, (error, response, body) => {
+                if (error) {
+                    reject(error);
+                } else {
+                    if (response.statusCode && response.statusCode >= 200 && response.statusCode <= 299) {
+                        resolve({ response: response, body: body });
+                    } else {
+                        reject({ response: response, body: body });
+                    }
+                }
+            });
+        });
+    }
+    /**
+     * 
+     * @param propertyId 
+     * @param storeId 
+     * @param salesChannelType 
+     * @param {*} [options] Override http request options.
+     */
+    public removeSupportedSalesChannelType (propertyId: string, storeId: number, salesChannelType: 'Web' | 'App' | 'Kiosk' | 'Pos' | 'None' | 'PhoneAgent', options: any = {}) : Promise<{ response: http.IncomingMessage; body?: any;  }> {
+        const localVarPath = this.basePath + '/api/v1.0/properties/{propertyId}/stores/{storeId}/supportedSalesChannels/{salesChannelType}'
+            .replace('{' + 'propertyId' + '}', encodeURIComponent(String(propertyId)))
+            .replace('{' + 'storeId' + '}', encodeURIComponent(String(storeId)))
+            .replace('{' + 'salesChannelType' + '}', encodeURIComponent(String(salesChannelType)));
+        let localVarQueryParameters: any = {};
+        let localVarHeaderParams: any = (<any>Object).assign({}, this.defaultHeaders);
+        let localVarFormParams: any = {};
+
+        // verify required parameter 'propertyId' is not null or undefined
+        if (propertyId === null || propertyId === undefined) {
+            throw new Error('Required parameter propertyId was null or undefined when calling removeSupportedSalesChannelType.');
+        }
+
+        // verify required parameter 'storeId' is not null or undefined
+        if (storeId === null || storeId === undefined) {
+            throw new Error('Required parameter storeId was null or undefined when calling removeSupportedSalesChannelType.');
+        }
+
+        // verify required parameter 'salesChannelType' is not null or undefined
+        if (salesChannelType === null || salesChannelType === undefined) {
+            throw new Error('Required parameter salesChannelType was null or undefined when calling removeSupportedSalesChannelType.');
+        }
+
+        (<any>Object).assign(localVarHeaderParams, options.headers);
+
+        let localVarUseFormData = false;
+
+        let localVarRequestOptions: localVarRequest.Options = {
+            method: 'DELETE',
+            qs: localVarQueryParameters,
+            headers: localVarHeaderParams,
+            uri: localVarPath,
+            useQuerystring: this._useQuerystring,
+            json: true,
         };
 
         this.authentications.oauth2.applyToRequest(localVarRequestOptions);
