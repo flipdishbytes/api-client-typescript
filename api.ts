@@ -9910,6 +9910,14 @@ export class CreateVoucher {
     * Maximum number of times the voucher can be redeemed (used)
     */
     'MaxRedemptions'?: number;
+    /**
+    * RMS Discount tag codes that restrict the voucher. When set, the discount applies only to the order items and modifiers that carry at least one of these tags, and a lump discount amount is taken off each of them, for at most MaxDiscountedLines of them when that is set. Only for PercentageDiscount and LumpDiscount vouchers, and not together with IncludeDeliveryFee. On update: leave out (or send null) to keep the current tags, send an empty list to remove them, which also removes MaxDiscountedLines. Codes are matched ignoring case.
+    */
+    'DiscountTags'?: Array<string>;
+    /**
+    * The maximum number of items and modifiers the voucher discounts in one order. Only used when DiscountTags is set: on a voucher without tags it is ignored and not stored, and it is removed when the tags are removed. The cheapest matching ones are discounted first, and ones priced at zero are not counted. If not set then there is no limit. On update: leave out to keep the current value, send null to remove the limit.
+    */
+    'MaxDiscountedLines'?: number;
 
     static discriminator: string | undefined = undefined;
 
@@ -10062,6 +10070,16 @@ export class CreateVoucher {
         {
             "name": "MaxRedemptions",
             "baseName": "MaxRedemptions",
+            "type": "number"
+        },
+        {
+            "name": "DiscountTags",
+            "baseName": "DiscountTags",
+            "type": "Array<string>"
+        },
+        {
+            "name": "MaxDiscountedLines",
+            "baseName": "MaxDiscountedLines",
             "type": "number"
         }    ];
 
@@ -58438,6 +58456,14 @@ export class UpdateVoucher {
     * Maximum number of times the voucher can be redeemed (used)
     */
     'MaxRedemptions'?: number;
+    /**
+    * RMS Discount tag codes that restrict the voucher. When set, the discount applies only to the order items and modifiers that carry at least one of these tags, and a lump discount amount is taken off each of them, for at most MaxDiscountedLines of them when that is set. Only for PercentageDiscount and LumpDiscount vouchers, and not together with IncludeDeliveryFee. On update: leave out (or send null) to keep the current tags, send an empty list to remove them, which also removes MaxDiscountedLines. Codes are matched ignoring case.
+    */
+    'DiscountTags'?: Array<string>;
+    /**
+    * The maximum number of items and modifiers the voucher discounts in one order. Only used when DiscountTags is set: on a voucher without tags it is ignored and not stored, and it is removed when the tags are removed. The cheapest matching ones are discounted first, and ones priced at zero are not counted. If not set then there is no limit. On update: leave out to keep the current value, send null to remove the limit.
+    */
+    'MaxDiscountedLines'?: number;
 
     static discriminator: string | undefined = undefined;
 
@@ -58580,6 +58606,16 @@ export class UpdateVoucher {
         {
             "name": "MaxRedemptions",
             "baseName": "MaxRedemptions",
+            "type": "number"
+        },
+        {
+            "name": "DiscountTags",
+            "baseName": "DiscountTags",
+            "type": "Array<string>"
+        },
+        {
+            "name": "MaxDiscountedLines",
+            "baseName": "MaxDiscountedLines",
             "type": "number"
         }    ];
 
@@ -60766,6 +60802,14 @@ export class Voucher {
     * Maximum number of times the voucher can be redeemed (used)
     */
     'MaxRedemptions'?: number;
+    /**
+    * RMS Discount tag codes that restrict the voucher. When set, the discount applies only to the order items and modifiers that carry at least one of these tags, and a lump discount amount is taken off each of them, for at most MaxDiscountedLines of them when that is set. Only for PercentageDiscount and LumpDiscount vouchers, and not together with IncludeDeliveryFee. On update: leave out (or send null) to keep the current tags, send an empty list to remove them, which also removes MaxDiscountedLines. Codes are matched ignoring case.
+    */
+    'DiscountTags'?: Array<string>;
+    /**
+    * The maximum number of items and modifiers the voucher discounts in one order. Only used when DiscountTags is set: on a voucher without tags it is ignored and not stored, and it is removed when the tags are removed. The cheapest matching ones are discounted first, and ones priced at zero are not counted. If not set then there is no limit. On update: leave out to keep the current value, send null to remove the limit.
+    */
+    'MaxDiscountedLines'?: number;
 
     static discriminator: string | undefined = undefined;
 
@@ -60938,6 +60982,16 @@ export class Voucher {
         {
             "name": "MaxRedemptions",
             "baseName": "MaxRedemptions",
+            "type": "number"
+        },
+        {
+            "name": "DiscountTags",
+            "baseName": "DiscountTags",
+            "type": "Array<string>"
+        },
+        {
+            "name": "MaxDiscountedLines",
+            "baseName": "MaxDiscountedLines",
             "type": "number"
         }    ];
 
@@ -61947,6 +62001,14 @@ export class VoucherWithStats {
     * Maximum number of times the voucher can be redeemed (used)
     */
     'MaxRedemptions'?: number;
+    /**
+    * RMS Discount tag codes that restrict the voucher. When set, the discount applies only to the order items and modifiers that carry at least one of these tags, and a lump discount amount is taken off each of them, for at most MaxDiscountedLines of them when that is set. Only for PercentageDiscount and LumpDiscount vouchers, and not together with IncludeDeliveryFee. On update: leave out (or send null) to keep the current tags, send an empty list to remove them, which also removes MaxDiscountedLines. Codes are matched ignoring case.
+    */
+    'DiscountTags'?: Array<string>;
+    /**
+    * The maximum number of items and modifiers the voucher discounts in one order. Only used when DiscountTags is set: on a voucher without tags it is ignored and not stored, and it is removed when the tags are removed. The cheapest matching ones are discounted first, and ones priced at zero are not counted. If not set then there is no limit. On update: leave out to keep the current value, send null to remove the limit.
+    */
+    'MaxDiscountedLines'?: number;
 
     static discriminator: string | undefined = undefined;
 
@@ -62144,6 +62206,16 @@ export class VoucherWithStats {
         {
             "name": "MaxRedemptions",
             "baseName": "MaxRedemptions",
+            "type": "number"
+        },
+        {
+            "name": "DiscountTags",
+            "baseName": "DiscountTags",
+            "type": "Array<string>"
+        },
+        {
+            "name": "MaxDiscountedLines",
+            "baseName": "MaxDiscountedLines",
             "type": "number"
         }    ];
 
