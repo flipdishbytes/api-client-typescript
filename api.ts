@@ -9593,7 +9593,7 @@ export class CreatePromotion {
     /**
     * Promotion Menu Item Awards
     */
-    'MenuItemPublicIds'?: Array<string>;
+    'MenuItems'?: Array<PromotionMenuItem>;
     /**
     * RMS menu the award items were picked from (display only)
     */
@@ -9608,9 +9608,9 @@ export class CreatePromotion {
             "type": "string"
         },
         {
-            "name": "MenuItemPublicIds",
-            "baseName": "MenuItemPublicIds",
-            "type": "Array<string>"
+            "name": "MenuItems",
+            "baseName": "MenuItems",
+            "type": "Array<PromotionMenuItem>"
         },
         {
             "name": "RmsMenuId",
@@ -37746,6 +37746,38 @@ export class PromotionDetails {
 }
 
 /**
+* A menu item that a promotion awards
+*/
+export class PromotionMenuItem {
+    /**
+    * Menu item public id
+    */
+    'MenuItemPublicId'?: string;
+    /**
+    * Display name of the item, shown to customers (optional)
+    */
+    'Name'?: string;
+
+    static discriminator: string | undefined = undefined;
+
+    static attributeTypeMap: Array<{name: string, baseName: string, type: string}> = [
+        {
+            "name": "MenuItemPublicId",
+            "baseName": "MenuItemPublicId",
+            "type": "string"
+        },
+        {
+            "name": "Name",
+            "baseName": "Name",
+            "type": "string"
+        }    ];
+
+    static getAttributeTypeMap() {
+        return PromotionMenuItem.attributeTypeMap;
+    }
+}
+
+/**
 * Publish Menu Changes
 */
 export class PublishMenuChanges {
@@ -58355,7 +58387,7 @@ export class UpdateVoucher {
     /**
     * The updated menu items that the promotion awards
     */
-    'PromotionAwardMenuItemPublicIds'?: Array<string>;
+    'PromotionAwardMenuItems'?: Array<PromotionMenuItem>;
     /**
     * Voucher Code
     */
@@ -58479,9 +58511,9 @@ export class UpdateVoucher {
             "type": "string"
         },
         {
-            "name": "PromotionAwardMenuItemPublicIds",
-            "baseName": "PromotionAwardMenuItemPublicIds",
-            "type": "Array<string>"
+            "name": "PromotionAwardMenuItems",
+            "baseName": "PromotionAwardMenuItems",
+            "type": "Array<PromotionMenuItem>"
         },
         {
             "name": "Code",
@@ -65425,6 +65457,7 @@ let typeMap: {[index: string]: any} = {
     "ProductReference": ProductReference,
     "PromotionAward": PromotionAward,
     "PromotionDetails": PromotionDetails,
+    "PromotionMenuItem": PromotionMenuItem,
     "PublishMenuChanges": PublishMenuChanges,
     "PushNotificationDeletedEvent": PushNotificationDeletedEvent,
     "PushNotificationRequest": PushNotificationRequest,
