@@ -34076,7 +34076,8 @@ export namespace PayoutOtherCharge {
         ExternalDisbursement = <any> 'ExternalDisbursement',
         Goods = <any> 'Goods',
         RestaurantSales = <any> 'RestaurantSales',
-        Tips = <any> 'Tips'
+        Tips = <any> 'Tips',
+        Delivery = <any> 'Delivery'
     }
 }
 /**
